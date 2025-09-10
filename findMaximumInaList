@@ -1,0 +1,6 @@
+list1=[100,98,77,55,876,6654]
+max=0
+for i in list1:
+    if i>max:
+        max=i
+print(max)   

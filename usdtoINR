@@ -1,0 +1,13 @@
+def conversion(usd=10,inr=82,rate=0):
+    rate=usd*inr
+    print(rate)
+
+conversion()
+
+
+def odd_even():
+    num= int(input("enter the number : "))
+    print("Even" if num%2==0 else "odd")
+
+odd_even()
+    

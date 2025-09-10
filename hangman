@@ -1,0 +1,39 @@
+import random
+
+print("Welcome to Hangman Game!")
+
+# Choose a random word
+words = ["apple", "banana", "pineapple", "papaya", "kiwi"]
+chosen_word = random.choice(words).lower()
+length = len(chosen_word)
+lives = length
+
+# Generate placeholder with underscores
+display = ""
+for letter in chosen_word:
+    display += "_"
+print("Word:", display)
+
+# Game loop
+while lives > 0 and "_" in display:
+    user_guess = input("Enter a letter to guess: ").lower()
+    
+    display_list = list(display)
+    match_found = False
+
+    for i in range(length):
+        if chosen_word[i] == user_guess:
+            display_list[i] = user_guess
+            match_found = True
+
+    if not match_found:
+        lives -= 1
+        print("Wrong guess. Lives left:", lives)
+
+    display = "".join(display_list)
+    print("Current word:", display)
+
+if "_" not in display:
+    print("Congratulations! You guessed the word.")
+else:
+    print("Game over! The word was:", chosen_word)
